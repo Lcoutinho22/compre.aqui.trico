@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    
+    <title>Olivia Crochê | Ateliê & Loja</title>
+    <meta name="description" content="Olivia Crochê: Peças exclusivas em crochê e tricô. Amigurumis, moda bebê, decoração e acessórios feitos à mão.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- SISTEMA DE CORES OLIVIA CROCHÊ --- */
+        :root {
+            --brand-pink: #D81B60;         
+            --brand-pink-dark: #AD1457;    
+            --brand-dark: #1A1A2E;         
+            --star-color: #FBC02D;         
+            
+            /* TEMA CLARO */
+            --bg-body-gradient: linear-gradient(135deg, #FDFBF7 0%, #F5F0E1 100%);
+            --bg-card: rgba(255, 255, 255, 0.90);
+            --bg-element: #FFFFFF;
+            --bg-element-hover: #FFF5F8;
+            
+            --text-main: #3E2723;          
+            --text-secondary: #6D4C41;     
+            --text-inverse: #FFFFFF;       
+            
+            --border-glass: rgba(216, 27, 96, 0.3); 
+            --shadow-glass: 0 10px 40px -10px rgba(173, 20, 87, 0.15);
+            
+            --input-bg: #FAFAFA;
+            --input-border: #E0E0E0;
+        }
+
+        /* TEMA ESCURO */
+        body.dark-theme {
+            --bg-body-gradient: linear-gradient(135deg, #121212 0%, #261C21 100%);
+            --bg-card: rgba(35, 30, 32, 0.95);
+            --bg-element: rgba(255, 255, 255, 0.05);
+            --bg-element-hover: rgba(255, 255, 255, 0.1);
+            
+            --text-main: #FCE4EC;          
+            --text-secondary: #BCAAA4;     
+            --text-inverse: #FFFFFF;
+
+            --border-glass: rgba(216, 27, 96, 0.3); 
+            --shadow-glass: 0 15px 50px -10px rgba(0, 0, 0, 0.6);
+            
+            --input-bg: rgba(0, 0, 0, 0.3);
+            --input-border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; transition: background 0.4s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease; }
+        html { scroll-behavior: smooth; }
+        a { text-decoration: none !important; color: inherit; }
+        button { border: none; background: none; font-family: inherit; cursor: pointer; }
+
+        body {
+            background: var(--bg-body-gradient);
+            background-size: cover; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--text-main); padding: 20px 0; overflow-x: hidden; position: relative;
+        }
+
+        /* CONTAINER PRINCIPAL */
+        .glass-card {
+            width: 100%; max-width: 420px; position: relative;
+            background: var(--bg-card); 
+            -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            box-shadow: var(--shadow-glass);
+            border-radius: 30px; padding: 40px 20px; text-align: center;
+            overflow: hidden; z-index: 1;
+            padding-bottom: 80px; /* Espaço extra para o carrinho não cobrir */
+        }
+
+        /* TEMA TOGGLE */
+        .theme-toggle {
+            position: absolute; top: 20px; right: 20px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: var(--bg-element); border: 1px solid var(--border-glass);
+            color: var(--brand-pink-dark); display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; cursor: pointer; z-index: 10;
+        }
+        .theme-toggle:hover { transform: rotate(15deg) scale(1.1); background: var(--brand-pink); color: #fff; border-color: transparent; }
+
+        /* HEADER & PERFIL */
+        .main-header { margin-bottom: 30px; }
+        .profile-img-container {
+            width: 160px; height: 160px; margin: 0 auto 15px auto;
+            border-radius: 50%; padding: 8px;
+            background: var(--bg-element);
+            border: 2px dashed var(--brand-pink);
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+        }
+        .profile-img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+        
+        h1 { 
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem; font-weight: 400; 
+            color: var(--brand-pink-dark); margin-bottom: -15px; line-height: 1.2;
+        }
+        .subtitle { 
+            font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); 
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; margin-top: 10px; display: block; 
+        }
+        .bio-text { 
+            font-size: 0.95rem; color: var(--text-main); max-width: 90%; margin: 0 auto; 
+            line-height: 1.6; border-top: 1px dashed var(--brand-pink); padding-top: 15px; 
+        }
+
+        /* NAV BOTOES */
+        .actions-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .btn-action {
+            background: var(--bg-element); border: 1px solid var(--border-glass); border-radius: 20px; padding: 15px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; overflow: hidden;
+            color: var(--text-main);
+        }
+        .btn-action i { font-size: 1.4rem; color: var(--brand-pink-dark); }
+        .btn-action:hover {
+            background: var(--bg-element-hover); border-color: var(--brand-pink-dark);
+            transform: translateY(-3px); box-shadow: 0 5px 15px rgba(216, 27, 96, 0.15);
+        }
+
+        /* SEÇÕES GERAIS */
+        .content-section { margin-bottom: 35px; }
+        .section-header { text-align: left; margin-bottom: 15px; padding-left: 15px; border-left: 4px solid var(--brand-pink-dark); }
+        .section-header h2 { 
+            font-size: 1.1rem; font-weight: 700; color: var(--text-main); 
+            text-transform: uppercase; letter-spacing: 1px; margin: 0;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            background: var(--bg-element); border: 1px solid var(--border-glass);
+            border-radius: 18px; padding: 20px;
+        }
+        .info-title { font-size: 0.9rem; font-weight: 700; color: var(--brand-pink-dark); text-transform: uppercase; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .info-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-glass); padding: 8px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .info-row:last-child { border-bottom: none; }
+        .status-open { color: #fff; font-weight: 700; font-size: 0.7rem; background: var(--brand-pink); padding: 3px 8px; border-radius: 10px; }
+
+        /* CARROSSEL E PRODUTOS */
+        .carousel-container { position: relative; width: 100%; }
+        .carousel-track-manual {
+            display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 15px;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        }
+        .carousel-track-manual::-webkit-scrollbar { display: none; }
+        
+        .service-card {
+            min-width: 170px; height: 260px; /* Altura para caber botão */
+            border-radius: 20px; overflow: hidden; position: relative; 
+            border: 1px solid var(--border-glass); flex-shrink: 0; background: #000;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .service-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; opacity: 0.85; }
+        .service-card:hover img { transform: scale(1.05); }
+        
+        .service-info { 
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(62, 39, 35, 0.95) 15%, transparent 70%); 
+            padding: 15px; text-align: left; display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .service-info h3 { color: #fff; font-size: 0.95rem; margin-bottom: 3px; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        .price-tag { color: #fff; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; display: block; }
+        
+        .btn-add-cart-card {
+            background: #fff; color: var(--brand-pink); border: none; padding: 6px 12px;
+            border-radius: 20px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 5px;
+            text-transform: uppercase;
+        }
+        .btn-add-cart-card:hover { background: var(--brand-pink); color: #fff; }
+
+        /* ARTISTA/SOBRE */
+        .artist-card {
+            background: var(--bg-element); border: 1px solid var(--border-glass); border-radius: 20px; overflow: hidden; text-align: left; 
+        }
+        .artist-cover { width: 100%; height: 140px; object-fit: cover; }
+        .artist-content { padding: 20px; position: relative; margin-top: -35px; }
+        .artist-avatar { 
+            width: 70px; height: 70px; border-radius: 50%; 
+            border: 3px solid var(--bg-element); object-fit: contain; 
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1); margin-bottom: 10px; background: #fff;
+        }
+        .artist-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0; }
+
+        /* FORMULARIO */
+        .schedule-form { background: var(--bg-element); border: 1px solid var(--border-glass); border-radius: 25px; padding: 25px 20px; text-align: left; }
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; font-size: 0.75rem; color: var(--brand-pink-dark); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .form-input, .form-select {
+            width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--input-border);
+            background: var(--input-bg); color: var(--text-main); font-size: 0.9rem; outline: none;
+        }
+        body.dark-theme ::-webkit-calendar-picker-indicator { filter: invert(1); opacity: 0.6; cursor: pointer;}
+        .form-input:focus, .form-select:focus { border-color: var(--brand-pink); }
+        
+        .btn-schedule {
+            width: 100%; background: var(--brand-pink); color: #fff; font-weight: 700; padding: 16px; border: none; border-radius: 50px;
+            text-transform: uppercase; font-size: 0.95rem; cursor: pointer; margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4); display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-schedule:hover { background: var(--brand-pink-dark); transform: scale(1.02); filter: brightness(1.1); }
+
+        /* FAQ */
+        .faq-item { background: var(--bg-element); border: 1px solid var(--border-glass); border-radius: 15px; margin-bottom: 10px; overflow: hidden; }
+        .faq-question { width: 100%; padding: 15px; font-size: 0.9rem; font-weight: 600; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; text-align: left; }
+        .faq-question i { color: var(--brand-pink); }
+        .faq-answer { max-height: 0; overflow: hidden; padding: 0 15px; font-size: 0.85rem; color: var(--text-secondary); transition: 0.3s; }
+        .faq-item.active .faq-answer { max-height: 150px; padding-bottom: 15px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* FEEDBACK */
+        .feedback-card {
+            width: 240px; background: var(--bg-element); border-radius: 20px; padding: 20px; 
+            text-align: left; flex-shrink: 0; border: 1px solid var(--border-glass);
+        }
+        .carousel-track-feedback { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: none;}
+        .stars { color: var(--star-color); font-size: 0.8rem; margin-bottom: 8px; }
+        
+        /* FOOTER */
+        .main-footer { border-top: 1px dashed var(--brand-pink); padding-top: 30px; margin-top: 25px; font-size: 0.75rem; color: var(--text-secondary); }
+        .footer-icons { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+        .footer-icons a {
+            width: 45px; height: 45px; border-radius: 50%; background: var(--bg-element); color: var(--brand-pink-dark);
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 1px solid var(--border-glass);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+        .footer-icons a:hover { background: var(--brand-pink); color: #fff; transform: translateY(-3px); border-color: transparent;}
+
+        /* --- CARRINHO FLUTUANTE (Novos Estilos) --- */
+        .floating-cart-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 60px; height: 60px; background: var(--brand-pink);
+            border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.5rem; cursor: pointer; z-index: 100;
+            transition: transform 0.3s;
+        }
+        .floating-cart-btn:hover { transform: scale(1.1); background: var(--brand-pink-dark); }
+        
+        .cart-count {
+            position: absolute; top: -5px; right: -5px;
+            background: var(--star-color); color: #333; font-weight: 700;
+            font-size: 0.75rem; width: 24px; height: 24px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            border: 2px solid #fff;
+        }
+
+        /* --- MODAL DO CARRINHO --- */
+        .cart-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 200;
+            display: none; align-items: flex-end; justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        .cart-modal-overlay.active { display: flex; animation: slideUp 0.4s ease; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+        .cart-modal {
+            background: var(--bg-card); width: 100%; max-width: 420px;
+            border-top-left-radius: 25px; border-top-right-radius: 25px;
+            padding: 25px; max-height: 80vh; overflow-y: auto;
+            border-top: 1px solid var(--border-glass);
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.2);
+        }
+        
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-glass); padding-bottom: 10px; }
+        .cart-header h2 { font-size: 1.2rem; color: var(--brand-pink-dark); }
+        .btn-close-modal { font-size: 1.5rem; color: var(--text-secondary); cursor: pointer; }
+        
+        .cart-items-list { list-style: none; margin-bottom: 20px; padding: 0;}
+        .cart-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.9rem; }
+        .cart-item-info { display: flex; flex-direction: column; text-align: left; }
+        .cart-item-name { font-weight: 600; color: var(--text-main); }
+        .cart-item-price { font-size: 0.85rem; color: var(--text-secondary); }
+        .btn-remove-item { color: #d32f2f; font-size: 0.9rem; cursor: pointer; padding: 5px; }
+
+        .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 20px; color: var(--text-main); border-top: 1px dashed var(--border-glass); padding-top: 15px; }
+        
+        .btn-checkout-cart {
+            width: 100%; background: #25D366; color: #fff; font-weight: 700;
+            padding: 15px; border-radius: 50px; border: none; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        .btn-checkout-cart:hover { background: #128C7E; transform: scale(1.02); }
+
+        /* TOAST */
+        .toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--brand-pink-dark); color: #fff; padding: 10px 20px;
+            border-radius: 30px; font-size: 0.85rem; z-index: 300;
+            opacity: 0; pointer-events: none; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .toast.show { opacity: 1; top: 40px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast"><i class="fas fa-check"></i> Adicionado ao carrinho!</div>
+
+    <main class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar Tema">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <header class="main-header">
+            <div class="profile-img-container">
+                <img src="logo.png" alt="Logo Olivia Crochê" class="profile-img">
+            </div>
+            <h1>Olivia Crochê</h1>
+            <span class="subtitle">Feito com Amor • Tricô & Crochê</span>
+            <p class="bio-text">Transformando fios e agulhas em peças únicas. Moda artesanal, decoração e amigurumis feitos com o coração.</p>
+        </header>
+
+        <nav class="actions-nav">
+            <a href="#encomenda" class="btn-action"><i class="fab fa-whatsapp"></i> <span>Pedir Personalizado</span></a>
+            <a href="#catalogo" class="btn-action"><i class="fas fa-shopping-basket"></i> <span>Ver Loja</span></a>
+        </nav>
+
+        <section class="content-section">
+            <div class="info-box">
+                <h2 class="info-title"><i class="fas fa-cut"></i> Agenda do Ateliê</h2>
+                <div class="info-row"><span>Encomendas Personalizadas</span><span class="status-open">ABERTA</span></div>
+                <div class="info-row"><span>Pronta Entrega (Loja)</span><span>Disponível</span></div>
+                <div class="info-row"><span>Prazo Médio</span><span>7 Dias</span></div>
+            </div>
+        </section>
+
+        <section class="content-section" id="catalogo">
+            <header class="section-header"><h2>Loja & Criações</h2></header>
+            <div class="carousel-container">
+                <div class="carousel-track-manual">
+                    
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1549806456-621b1b0f555c?q=80&w=600&auto=format&fit=crop" alt="Amigurumi Crochê">
+                        <div class="service-info">
+                            <h3>Ursinho Amigurumi</h3>
+                            <span class="price-tag">R$ 120,00</span>
+                            <button class="btn-add-cart-card" onclick="addToCart('Ursinho Amigurumi', 120)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1515488042361-25e508220c3b?q=80&w=600&auto=format&fit=crop" alt="Sapatinho de Crochê">
+                        <div class="service-info">
+                            <h3>Kit Sapatinho</h3>
+                            <span class="price-tag">R$ 85,00</span>
+                            <button class="btn-add-cart-card" onclick="addToCart('Kit Sapatinho', 85)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1619250548658-944d18870c56?q=80&w=600&auto=format&fit=crop" alt="Cesto de Crochê">
+                        <div class="service-info">
+                            <h3>Cesto Organizador</h3>
+                            <span class="price-tag">R$ 65,00</span>
+                            <button class="btn-add-cart-card" onclick="addToCart('Cesto Organizador', 65)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    
+                     <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1632649330364-a74579d49491?q=80&w=600&auto=format&fit=crop" alt="Tricô Inverno">
+                        <div class="service-info">
+                            <h3>Touca Tricô</h3>
+                            <span class="price-tag">R$ 55,00</span>
+                            <button class="btn-add-cart-card" onclick="addToCart('Touca Tricô', 55)">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <header class="section-header"><h2>O Ateliê</h2></header>
+            <article class="artist-card">
+                <img src="https://images.unsplash.com/photo-1605256585681-455837661b18?q=80&w=600&auto=format&fit=crop" alt="Mesa de Artesanato" class="artist-cover">
+                <div class="artist-content">
+                    <img src="logo.png" alt="Logo Pequena" class="artist-avatar">
+                    <h3 style="color: var(--text-main); font-weight: 700; margin-bottom: 5px;">Olivia Crochê</h3>
+                    <p class="artist-desc">Utilizamos fios 100% algodão e lãs antialérgicas. Cada ponto é feito com dedicação para criar peças que duram gerações.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="content-section" id="encomenda">
+            <header class="section-header"><h2>Encomenda Personalizada</h2></header>
+            <div class="schedule-form">
+                <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:15px;">Quer algo exclusivo que não está na loja? Preencha abaixo:</p>
+                <div class="form-group"><label class="form-label">Seu Nome</label><input type="text" id="clientName" class="form-input" placeholder="Ex: Maria Luiza"></div>
+                <div class="form-group"><label class="form-label">Para quando precisa?</label><input type="date" id="eventDate" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Tipo de Peça</label>
+                    <select id="eventType" class="form-select">
+                        <option value="" disabled selected>Selecione...</option>
+                        <option value="Amigurumi Personalizado">Amigurumi Personalizado</option>
+                        <option value="Enxoval de Bebê">Enxoval de Bebê</option>
+                        <option value="Jogo de Banheiro/Cozinha">Jogo de Banheiro/Cozinha</option>
+                        <option value="Bolsa de Crochê">Bolsa de Crochê</option>
+                        <option value="Outro">Outro (Descrever no Whats)</option>
+                    </select>
+                </div>
+                
+                <button onclick="enviarOrcamento()" class="btn-schedule"><i class="fab fa-whatsapp"></i> Solicitar Orçamento</button>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <header class="section-header"><h2>Dúvidas Comuns</h2></header>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this.parentElement)">Quanto tempo demora? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">O prazo varia conforme a complexidade. Amigurumis levam cerca de 5 a 7 dias. Peças maiores (como colchas) podem levar até 30 dias.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this.parentElement)">Envia para outros estados? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">Sim! Enviamos via Correios para todo o Brasil. O frete é calculado pelo CEP.</div>
+                </div>
+                 <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this.parentElement)">É fio antialérgico? <i class="fas fa-chevron-down"></i></button>
+                    <div class="faq-answer">Com certeza! Para peças de bebê (roupinhas e amigurumis), utilizamos exclusivamente fios 100% algodão ou lã antialérgica própria.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+             <header class="section-header"><h2>Feedback</h2></header>
+            <div class="carousel-track-feedback">
+                <div class="feedback-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-size: 0.85rem; font-style: italic; color: var(--text-secondary); margin-bottom: 10px;">"Encomendei uma saída de maternidade e fiquei encantada com a delicadeza dos pontos. Perfeito!"</p>
+                    <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-pink-dark);">— Júlia M.</span>
+                </div>
+                <div class="feedback-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p style="font-size: 0.85rem; font-style: italic; color: var(--text-secondary); margin-bottom: 10px;">"O amigurumi do meu filho ficou idêntico à foto que mandei. Muito capricho na embalagem também."</p>
+                    <span style="font-size: 0.75rem; font-weight: 700; color: var(--brand-pink-dark);">— Roberto S.</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="main-footer">
+            <div class="footer-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+            <p>© 2026 Olivia Crochê & Tricô.</p>
+            <p>Feito à mão com muito amor.</p>
+        </footer>
+    </main>
+
+    <div class="floating-cart-btn" onclick="toggleModal()">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div class="cart-modal-overlay" id="cartModal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-basket"></i> Sua Sacola</h2>
+                <span class="btn-close-modal" onclick="toggleModal()">&times;</span>
+            </div>
+            
+            <ul class="cart-items-list" id="cartItemsContainer">
+                <li style="text-align:center; color: var(--text-secondary); padding: 20px;">Sua sacola está vazia.</li>
+            </ul>
+
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalValue">R$ 0,00</span>
+            </div>
+
+            <button class="btn-checkout-cart" onclick="checkoutWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- LÓGICA DO TEMA DARK/LIGHT ---
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.querySelector('.theme-toggle i');
+            body.classList.toggle('dark-theme');
+            if(body.classList.contains('dark-theme')){
+                icon.classList.remove('fa-moon'); icon.classList.add('fa-sun');
+                localStorage.setItem('olivia_theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun'); icon.classList.add('fa-moon');
+                localStorage.setItem('olivia_theme', 'light');
+            }
+        }
+        const savedTheme = localStorage.getItem('olivia_theme');
+        if(savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            document.querySelector('.theme-toggle i').classList.replace('fa-moon', 'fa-sun');
+        }
+
+        // --- LÓGICA DO CARRINHO ---
+        let cart = [];
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCartUI();
+            showToast();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const container = document.getElementById('cartItemsContainer');
+            const totalElement = document.getElementById('cartTotalValue');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<li style="text-align:center; color: var(--text-secondary); padding: 20px;">Sua sacola está vazia 🧶</li>';
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    const li = document.createElement('li');
+                    li.className = 'cart-item';
+                    li.innerHTML = `
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${item.name}</span>
+                            <span class="cart-item-price">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+                        </div>
+                        <i class="fas fa-trash-alt btn-remove-item" onclick="removeFromCart(${index})"></i>
+                    `;
+                    container.appendChild(li);
+                });
+            }
+            totalElement.innerText = 'R$ ' + total.toFixed(2).replace('.', ',');
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById('cartModal');
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+                modal.classList.remove('active');
+            } else {
+                modal.style.display = 'flex';
+                setTimeout(() => modal.classList.add('active'), 10);
+                updateCartUI();
+            }
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) { alert("Sua sacola está vazia!"); return; }
+            let message = "Olá Olivia! 🧶%0AQuero finalizar meu pedido da Loja:%0A%0A";
+            let total = 0;
+            cart.forEach(item => {
+                message += `▪️ 1x ${item.name} - R$ ${item.price.toFixed(2).replace('.', ',')}%0A`;
+                total += item.price;
+            });
+            message += `%0A*TOTAL: R$ ${total.toFixed(2).replace('.', ',')}*`;
+            message += `%0A%0APode calcular o frete e me passar o Pix?`;
+            
+            const phone = "5511999999999"; 
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+
+        // --- ORÇAMENTO PERSONALIZADO (FORMULÁRIO) ---
+        function enviarOrcamento() {
+            const nome = document.getElementById('clientName').value;
+            const data = document.getElementById('eventDate').value;
+            const tipo = document.getElementById('eventType').value;
+            if(!nome || !tipo) { alert("Por favor, preencha nome e tipo de peça."); return; }
+            let dataFormatada = data ? new Date(data).toLocaleDateString('pt-BR') : "A combinar";
+            const mensagem = `Olá Olivia! 🧶%0AGostaria de um *Orçamento Personalizado*:%0A*Nome:* ${nome}%0A*Interesse:* ${tipo}%0A*Data Desejada:* ${dataFormatada}%0A%0APodemos conversar sobre os detalhes?`;
+            const phone = "5511999999999";
+            window.open(`https://wa.me/${phone}?text=${mensagem}`, '_blank');
+        }
+
+        // --- UTILITÁRIOS ---
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 2000);
+        }
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
